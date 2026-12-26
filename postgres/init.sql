@@ -1,0 +1,2 @@
+ALTER SCHEMA public OWNER TO todo;
+GRANT ALL ON SCHEMA public TO todo;
