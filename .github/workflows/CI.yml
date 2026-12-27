@@ -4,6 +4,10 @@ on :
   push:
     branches: [ main ]
 jobs:
-  # Code quality checks
+ 
   code-quality:
+      # Code quality checks
     uses: ./.github/workflows/code-quality.yml
+  secret-scan:
+   #secret-scan checks
+    uses: ./.github/workflows/secret-scan.yml
