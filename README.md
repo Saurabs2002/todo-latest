@@ -24,6 +24,48 @@ Remove the PostgreSQL data volume too:
 docker compose down -v
 ```
 
+## Docker images
+
+The Docker setup provides separate images for the application services:
+
+| Service | Docker context | Compose image name |
+| --- | --- | --- |
+| React frontend | `./frontend` | `todo-frontend:latest` |
+| Flask backend | `./backend` | `todo-backend:latest` |
+| PostgreSQL | `./postgres` | `todo-postgres:latest` |
+
+Build the application images directly:
+
+```sh
+docker build -t todo-latest-frontend:latest ./frontend
+docker build -t todo-latest-backend:latest ./backend
+```
+
+The Docker Compose setup uses the `todo-frontend`, `todo-backend`, and `todo-postgres` names. To run the equivalent published Docker Hub images, configure the registry credentials described below and update the Compose or deployment configuration with:
+
+- `todo-latest-frontend:latest`
+- `todo-latest-backend:latest`
+
+## GitHub Actions and Docker Hub
+
+The CI pipeline runs on pushes to the `main` branch in [.github/workflows/CI.yml](.github/workflows/CI.yml). It calls the reusable workflow [.github/workflows/push-dockerhub.yml](.github/workflows/push-dockerhub.yml), which builds and pushes the frontend and backend images to Docker Hub with the `latest` tag.
+
+Configure these values in the GitHub repository before running the DockerHub workflow:
+
+| Setting | GitHub location | Purpose |
+| --- | --- | --- |
+| `DOCKERHUB_USERNAME` | Repository variable | Docker Hub account name and image namespace |
+| `DOCKERHUB_TOKEN` | Repository secret | Docker Hub access token used for login |
+
+The published image names are:
+
+```text
+<DOCKERHUB_USERNAME>/todo-latest-frontend:latest
+<DOCKERHUB_USERNAME>/todo-latest-backend:latest
+```
+
+The DockerHub workflow is a reusable workflow (`workflow_call`) and does not run by itself. It is invoked by the main CI workflow with inherited secrets. Only the frontend and backend images are published; PostgreSQL continues to use the official `postgres:16-alpine` image with the project's initialization scripts.
+
 ## Requirements
 
 - Python 3.10+
