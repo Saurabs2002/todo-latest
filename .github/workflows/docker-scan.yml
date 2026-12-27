@@ -20,3 +20,14 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build Docker Image $${{ matrix.folders }}
+        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/todo-latest-${{ matrix.folders }}:latest .
+        working-directory: ./${{ matrix.folders }}
+      - name: Run Trivy Scan on Docker Image $${{ matrix.folders }}
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/todo-latest-${{ matrix.folders }}:latest
+          format: 'table'
+          exit-code: '1'
+          vuln-type: 'os,library'
+          severity: 'CRITICAL'
