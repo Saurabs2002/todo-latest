@@ -17,3 +17,13 @@ jobs:
       - name: run NPM Audit
         continue-on-error: false
         run: npm audit fix --force --prefix frontend
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install pip-audit
+        run: python -m pip install pip-audit
+      - name: Audit backend dependencies
+        run: pip-audit --requirement backend/requirements.txt
