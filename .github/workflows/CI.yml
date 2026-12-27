@@ -10,5 +10,5 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
   secret-scan:
    #secret-scan checks
-   needs: [code-quality]
+    needs: [code-quality]
     uses: ./.github/workflows/secret-scan.yml
