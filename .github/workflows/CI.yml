@@ -13,4 +13,4 @@ jobs:
     needs: [code-quality]
     uses: ./.github/workflows/secret-scan.yml
   dependency-scan:
-    uses: ./github/workflows/dependency-scan.yml
+    uses: ./.github/workflows/dependency-scan.yml
