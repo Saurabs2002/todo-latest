@@ -1,1 +1,9 @@
 # Ci for Todo app
+name: DevSecOps CI
+on :
+  push:
+    branches: [ main ]
+jobs:
+  # Code quality checks
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
