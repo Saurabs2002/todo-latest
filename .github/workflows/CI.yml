@@ -10,15 +10,17 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
   secret-scan:
    #secret-scan checks
-   # needs: [code-quality]
+    needs: [code-quality]
     uses: ./.github/workflows/secret-scan.yml
   dependency-scan:
+  needs: [secret-scan]
     uses: ./.github/workflows/dependency-scan.yml
   docker-scan:
+    needs: [dependency-scan]
     uses: ./.github/workflows/docker-scan.yml
     secrets: inherit
   sonar-scan:
-    #needs: [docker-scan,dependency-scan]
+    needs: [docker-scan,dependency-scan]
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
   dockerhub-push:
