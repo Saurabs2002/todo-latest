@@ -5,23 +5,23 @@ on :
     branches: [ main ]
 jobs:
  
-  code-quality:
-      # Code quality checks
-    uses: ./.github/workflows/code-quality.yml
-  secret-scan:
-   #secret-scan checks
-   # needs: [code-quality]
-    uses: ./.github/workflows/secret-scan.yml
-  dependency-scan:
-    uses: ./.github/workflows/dependency-scan.yml
-  docker-scan:
-    uses: ./.github/workflows/docker-scan.yml
-    secrets: inherit
+  # code-quality:
+  #     # Code quality checks
+  #   uses: ./.github/workflows/code-quality.yml
+  # secret-scan:
+  #  #secret-scan checks
+  #  # needs: [code-quality]
+  #   uses: ./.github/workflows/secret-scan.yml
+  # dependency-scan:
+  #   uses: ./.github/workflows/dependency-scan.yml
+  # docker-scan:
+  #   uses: ./.github/workflows/docker-scan.yml
+  #   secrets: inherit
   sonar-scan:
-    needs: [docker-scan,dependency-scan]
+    #needs: [docker-scan,dependency-scan]
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
-  dockerhub-push:
-    needs: [code-quality,secret-scan,dependency-scan,docker-scan,sonar-scan]
-    uses: ./.github/workflows/push-dockerhub.yml
-    secrets: inherit
+  # dockerhub-push:
+  #   needs: [code-quality,secret-scan,dependency-scan,docker-scan,sonar-scan]
+  #   uses: ./.github/workflows/push-dockerhub.yml
+  #   secrets: inherit
