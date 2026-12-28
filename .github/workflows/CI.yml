@@ -13,7 +13,7 @@ jobs:
     needs: [code-quality]
     uses: ./.github/workflows/secret-scan.yml
   dependency-scan:
-  needs: [secret-scan]
+    needs: [secret-scan]
     uses: ./.github/workflows/dependency-scan.yml
   docker-scan:
     needs: [dependency-scan]
